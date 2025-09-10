@@ -1,0 +1,8 @@
+nodeExporter:
+  hostRootFsMount: false
+
+  # also disable some collectors that depend on rootfs mounts
+  extraArgs:
+    - --no-collector.mountstats
+    - --no-collector.nfs
+    - --no-collector.xfs

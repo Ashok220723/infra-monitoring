@@ -15,13 +15,13 @@ pipeline {
 
                     // Deploy Prometheus (Helm way)
                     sh '''
-                    helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-                    helm repo update
-                    helm upgrade --install prometheus prometheus-community/kube-prometheus-stack \
-                        --namespace monitoring --create-namespace \
-                        --set grafana.adminPassword=admin123 \
-                        --set grafana.service.type=LoadBalancer \
-                        --set nodeExporter.hostRootFsMount=false
+                        helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+                        helm repo update
+                        helm upgrade --install prometheus prometheus-community/kube-prometheus-stack \
+                            --namespace monitoring --create-namespace \
+                            --set grafana.adminPassword=admin123 \
+                            --set grafana.service.type=LoadBalancer \
+                            -f k8s/values-docker-desktop.yaml
                     '''
 
                     // Verify deployments
