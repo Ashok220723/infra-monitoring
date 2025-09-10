@@ -20,7 +20,8 @@ pipeline {
                     helm upgrade --install prometheus prometheus-community/kube-prometheus-stack \
                         --namespace monitoring --create-namespace \
                         --set grafana.adminPassword=admin123 \
-                        --set grafana.service.type=LoadBalancer
+                        --set grafana.service.type=LoadBalancer \
+                        --set nodeExporter.hostRootFsMount=false
                     '''
 
                     // Verify deployments
