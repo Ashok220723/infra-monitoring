@@ -11,7 +11,7 @@ pipeline {
                 withKubeConfig(credentialsId: "${KUBE_CRED}") {
                     
                     // Create monitoring namespace
-                    sh "kubectl apply -f k8s/namespace.yaml"
+                    sh "kubectl apply -f k8s/namespace.yaml --validate=false"
 
                     // Deploy Prometheus (Helm way)
                     sh '''
